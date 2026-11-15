@@ -2119,58 +2119,58 @@ let cartACC = {}; // { id: { product, qty } }
 
 // Products data (sample from planilha — full implementation would load all)
 const PRODUCTS = [
+  // Atualizado em 11/11/2026 (Semana 3) a partir dos catálogos da distribuidora — custo = preço atacado 5-50 peças
   // WEARZONE
-  { id: 'wz-easy', cat: 'wearzone', brand: 'Wearzone', name: 'EASY', type: 'sw', cost: 95, emoji: '⌚', colors: ['Preto','Prata','Rosa'] },
-  { id: 'wz-pulse', cat: 'wearzone', brand: 'Wearzone', name: 'PULSE', type: 'sw', cost: 110, emoji: '⌚', colors: ['Preto','Azul','Dourado','Verde'] },
+  { id: 'wz-easy', cat: 'wearzone', brand: 'Wearzone', name: 'EASY', type: 'sw', cost: 95, emoji: '⌚', colors: ['Preto','Branco','Rosa'] },
+  { id: 'wz-pulse', cat: 'wearzone', brand: 'Wearzone', name: 'PULSE', type: 'sw', cost: 110, emoji: '⌚', colors: ['Preto','Verde','Azul'] },
+  { id: 'wz-fenix', cat: 'wearzone', brand: 'Wearzone', name: 'FÊNIX', type: 'sw', cost: 119, emoji: '⌚', colors: [] }, // NOVO 11/11
   { id: 'wz-life', cat: 'wearzone', brand: 'Wearzone', name: 'LIFE', type: 'sw', cost: 140, emoji: '⌚', colors: ['Preto','Prata','Rosa'] },
   { id: 'wz-kron', cat: 'wearzone', brand: 'Wearzone', name: 'KRON', type: 'sw', cost: 170, emoji: '⌚', colors: ['Preto','Prata','Laranja','Verde'] },
-  { id: 'wz-action', cat: 'wearzone', brand: 'Wearzone', name: 'ACTION', type: 'sw', cost: 199, emoji: '⌚', colors: ['Preto','Prata','Roxo','Rosa'] },
+  { id: 'wz-action', cat: 'wearzone', brand: 'Wearzone', name: 'ACTION', type: 'sw', cost: 199, emoji: '⌚', colors: ['Prata','Rosa','Roxo'] },
   { id: 'wz-brave', cat: 'wearzone', brand: 'Wearzone', name: 'BRAVE', type: 'sw', cost: 285, emoji: '⌚', colors: ['Preto','Prata'] },
   { id: 'wz-flare', cat: 'wearzone', brand: 'Wearzone', name: 'FLARE', type: 'sw', cost: 285, emoji: '⌚', colors: ['Preto','Prata','Dourado'] },
-  { id: 'wz-dune', cat: 'wearzone', brand: 'Wearzone', name: 'DUNE', type: 'sw', cost: 319, emoji: '⌚', colors: ['Bege','Preto'] },
-  { id: 'wz-horizonlite', cat: 'wearzone', brand: 'Wearzone', name: 'Horizon Lite+', type: 'sw', cost: 199, emoji: '⌚', colors: [] },
+  { id: 'wz-dune', cat: 'wearzone', brand: 'Wearzone', name: 'DUNE', type: 'sw', cost: 285, emoji: '⌚', colors: ['Preto','Dourado'] }, // 11/11: era 319
+  { id: 'wz-wolkan', cat: 'wearzone', brand: 'Wearzone', name: 'WOLKAN', type: 'sw', cost: 359, emoji: '⌚', colors: ['Preto','Verde','Bege'] }, // NOVO 11/11
   { id: 'wz-horizontitan', cat: 'wearzone', brand: 'Wearzone', name: 'Horizon Titan', type: 'sw', cost: 269, emoji: '⌚', colors: [] },
   // MICROWEAR
-  { id: 'mw-xv9pro', cat: 'microwear', brand: 'Microwear', name: 'XV9 PRO (Promoção)', type: 'sw', cost: 49, emoji: '⌚', colors: [] },
-  { id: 'mw-s10', cat: 'microwear', brand: 'Microwear', name: 'S10', type: 'sw', cost: 58, emoji: '⌚', colors: [] },
-  { id: 'mw-s10pro', cat: 'microwear', brand: 'Microwear', name: 'S10 PRO', type: 'sw', cost: 60, emoji: '⌚', colors: [] },
-  { id: 'mw-w10', cat: 'microwear', brand: 'Microwear', name: 'W10', type: 'sw', cost: 69, emoji: '⌚', colors: [] },
-  { id: 'mw-w10pro', cat: 'microwear', brand: 'Microwear', name: 'W10 PRO', type: 'sw', cost: 80, emoji: '⌚', colors: [] },
-  { id: 'mw-w10promini', cat: 'microwear', brand: 'Microwear', name: 'W10 PRO MINI', type: 'sw', cost: 74, emoji: '⌚', colors: [] },
-  { id: 'mw-w10tmini', cat: 'microwear', brand: 'Microwear', name: 'W10T Mini', type: 'sw', cost: 66, emoji: '⌚', colors: [] },
+  { id: 'mw-s10', cat: 'microwear', brand: 'Microwear', name: 'S10', type: 'sw', cost: 58, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
+  { id: 'mw-w10', cat: 'microwear', brand: 'Microwear', name: 'W10', type: 'sw', cost: 69, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
+  { id: 'mw-w10pro', cat: 'microwear', brand: 'Microwear', name: 'W10 PRO', type: 'sw', cost: 80, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
+  { id: 'mw-w10promini', cat: 'microwear', brand: 'Microwear', name: 'W10 PRO MINI', type: 'sw', cost: 74, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
+  { id: 'mw-w10tmini', cat: 'microwear', brand: 'Microwear', name: 'W10T Mini', type: 'sw', cost: 66, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
   { id: 'mw-w11x', cat: 'microwear', brand: 'Microwear', name: 'W11X', type: 'sw', cost: 89, emoji: '⌚', colors: [] },
   { id: 'mw-w11mini', cat: 'microwear', brand: 'Microwear', name: 'W11 Mini', type: 'sw', cost: 92, emoji: '⌚', colors: [] },
   { id: 'mw-w11pro', cat: 'microwear', brand: 'Microwear', name: 'W11 PRO', type: 'sw', cost: 114, emoji: '⌚', colors: [] },
-  { id: 'mw-w11promini', cat: 'microwear', brand: 'Microwear', name: 'W11 PRO MINI', type: 'sw', cost: 114, emoji: '⌚', colors: [] },
+  { id: 'mw-w11promini', cat: 'microwear', brand: 'Microwear', name: 'W11 PRO MINI', type: 'sw', cost: 108, emoji: '⌚', colors: [] }, // 11/11: era 114
   { id: 'mw-w11g', cat: 'microwear', brand: 'Microwear', name: 'W11G', type: 'sw', cost: 149, emoji: '⌚', colors: [] },
+  { id: 'mw-w12x', cat: 'microwear', brand: 'Microwear', name: 'W12X', type: 'sw', cost: 110, emoji: '⌚', colors: [] }, // NOVO 11/11
   { id: 'mw-w11ai', cat: 'microwear', brand: 'Microwear', name: 'W11 AI', type: 'sw', cost: 199, emoji: '⌚', colors: [] },
-  { id: 'mw-w29s', cat: 'microwear', brand: 'Microwear', name: 'W29S (Série 9)', type: 'sw', cost: 54, emoji: '⌚', colors: [] },
-  { id: 'mw-w29pro', cat: 'microwear', brand: 'Microwear', name: 'W29 PRO', type: 'sw', cost: 64, emoji: '⌚', colors: [] },
-  { id: 'mw-w59mini', cat: 'microwear', brand: 'Microwear', name: 'W59 Mini 2ª Geração', type: 'sw', cost: 64, emoji: '⌚', colors: [] },
   { id: 'mw-s11', cat: 'microwear', brand: 'Microwear', name: 'S11', type: 'sw', cost: 65, emoji: '⌚', colors: [] },
   { id: 'mw-s11pro', cat: 'microwear', brand: 'Microwear', name: 'S11 PRO', type: 'sw', cost: 84, emoji: '⌚', colors: [] },
-  { id: 'mw-s11mini', cat: 'microwear', brand: 'Microwear', name: 'S11 MINI', type: 'sw', cost: 85, emoji: '⌚', colors: [] },
+  { id: 'mw-s11mini', cat: 'microwear', brand: 'Microwear', name: 'S11 MINI', type: 'sw', cost: 83, emoji: '⌚', colors: [] }, // 11/11: era 85
+  { id: 'mw-s12', cat: 'microwear', brand: 'Microwear', name: 'S12', type: 'sw', cost: 85, emoji: '⌚', colors: [] }, // NOVO 11/11
+  { id: 'mw-s12mini', cat: 'microwear', brand: 'Microwear', name: 'S12 MINI', type: 'sw', cost: 93, emoji: '⌚', colors: [] }, // NOVO 11/11
   { id: 'mw-ma27', cat: 'microwear', brand: 'Microwear', name: 'MA27', type: 'sw', cost: 84, emoji: '⌚', colors: [] },
   { id: 'mw-ma33', cat: 'microwear', brand: 'Microwear', name: 'MA33 (Série 11)', type: 'sw', cost: 73, emoji: '⌚', colors: [] },
   { id: 'mw-ma34', cat: 'microwear', brand: 'Microwear', name: 'MA34', type: 'sw', cost: 66, emoji: '⌚', colors: [] },
   { id: 'mw-u4', cat: 'microwear', brand: 'Microwear', name: 'U4', type: 'sw', cost: 64, emoji: '⌚', colors: [] },
   { id: 'mw-u4pro', cat: 'microwear', brand: 'Microwear', name: 'U4 PRO (1GB/3ATM)', type: 'sw', cost: 82, emoji: '⌚', colors: [] },
-  { id: 'mw-u4plus', cat: 'microwear', brand: 'Microwear', name: 'U4 PLUS', type: 'sw', cost: 88, emoji: '⌚', colors: [] },
+  { id: 'mw-u4plus', cat: 'microwear', brand: 'Microwear', name: 'U4 PLUS', type: 'sw', cost: 85, emoji: '⌚', colors: [] }, // 11/11: era 88
   { id: 'mw-u4mini', cat: 'microwear', brand: 'Microwear', name: 'U4 MINI', type: 'sw', cost: 74, emoji: '⌚', colors: [] },
   { id: 'mw-u4minipro', cat: 'microwear', brand: 'Microwear', name: 'U4 MINI PRO', type: 'sw', cost: 109, emoji: '⌚', colors: [] },
   { id: 'mw-u5', cat: 'microwear', brand: 'Microwear', name: 'U5', type: 'sw', cost: 66, emoji: '⌚', colors: [] },
   { id: 'mw-u5x', cat: 'microwear', brand: 'Microwear', name: 'U5X', type: 'sw', cost: 74, emoji: '⌚', colors: [] },
   { id: 'mw-u5pro', cat: 'microwear', brand: 'Microwear', name: 'U5 PRO', type: 'sw', cost: 94, emoji: '⌚', colors: [] },
   { id: 'mw-u5plus', cat: 'microwear', brand: 'Microwear', name: 'U5 PLUS', type: 'sw', cost: 105, emoji: '⌚', colors: [] },
-  { id: 'mw-ultrau3w', cat: 'microwear', brand: 'Microwear', name: 'ULTRA U3W (ChatGPT/1GB)', type: 'sw', cost: 64, emoji: '⌚', colors: [] },
+  { id: 'mw-ultrau3w', cat: 'microwear', brand: 'Microwear', name: 'ULTRA U3W (ChatGPT/1GB)', type: 'sw', cost: 64, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
   { id: 'mw-ultra4ai', cat: 'microwear', brand: 'Microwear', name: 'ULTRA 4 AI 4G', type: 'sw', cost: 219, emoji: '⌚', colors: [] },
   { id: 'mw-m9', cat: 'microwear', brand: 'Microwear', name: 'M9 (GPS/AMOLED/IA)', type: 'sw', cost: 134, emoji: '⌚', colors: [] },
   { id: 'mw-su01', cat: 'microwear', brand: 'Microwear', name: 'SU01 (3ATM/GPS)', type: 'sw', cost: 133, emoji: '⌚', colors: [] },
   { id: 'mw-su02', cat: 'microwear', brand: 'Microwear', name: 'SU02', type: 'sw', cost: 129, emoji: '⌚', colors: [] },
   { id: 'mw-su04', cat: 'microwear', brand: 'Microwear', name: 'SU04', type: 'sw', cost: 119, emoji: '⌚', colors: [] },
   // GSWEAR
-  { id: 'gs-gs10mini', cat: 'gswear', brand: 'GSWear', name: 'GS10 Mini (41mm)', type: 'sw', cost: 68, emoji: '⌚', colors: [] },
-  { id: 'gs-gs10ultramini', cat: 'gswear', brand: 'GSWear', name: 'GS10 Ultra Mini (41mm)', type: 'sw', cost: 68, emoji: '⌚', colors: [] },
+  { id: 'gs-gs10mini', cat: 'gswear', brand: 'GSWear', name: 'GS10 Mini (41mm)', type: 'sw', cost: 68, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
+  { id: 'gs-gs10ultramini', cat: 'gswear', brand: 'GSWear', name: 'GS10 Ultra Mini (41mm)', type: 'sw', cost: 68, emoji: '⌚', colors: [] }, // custo regular — Black não vale no painel (decisão 11/11)
   { id: 'gs-gs11mini', cat: 'gswear', brand: 'GSWear', name: 'GS11 MINI', type: 'sw', cost: 75, emoji: '⌚', colors: [] },
   // KIT PULSEIRAS
   { id: 'kt-n11pro', cat: 'kit', brand: 'Kit', name: 'N11 PRO (Chamadas Bluetooth)', type: 'sw', cost: 39.99, emoji: '⌚🎁', colors: [] },
@@ -2180,10 +2180,10 @@ const PRODUCTS = [
   { id: 'kt-ws105ultra', cat: 'kit', brand: 'Kit', name: 'WS10-5 ULTRA (Kit 5 Pulseiras)', type: 'sw', cost: 70, emoji: '⌚🎁', colors: [] },
   { id: 'kt-wsx11', cat: 'kit', brand: 'Kit', name: 'WS-X11 Kit 7 Pulseiras', type: 'sw', cost: 74, emoji: '⌚🎁', colors: [] },
   // FONES
-  { id: 'fn-zonebuds', cat: 'fone', brand: 'Wearzone', name: 'Zone Buds 01', type: 'sw', cost: 70, emoji: '🎧', colors: ['Preto','Branco'] },
-  { id: 'fn-wz06', cat: 'fone', brand: 'Wearzone', name: 'TWS WZ06', type: 'sw', cost: 90, emoji: '🎧', colors: ['Preto','Branco'] },
+  { id: 'fn-wz06', cat: 'fone', brand: 'Wearzone', name: 'TWS WZ06', type: 'sw', cost: 90, emoji: '🎧', colors: ['Branco'] },
   { id: 'fn-wz08', cat: 'fone', brand: 'Wearzone', name: 'HEADSET WZ08 (60h)', type: 'sw', cost: 150, emoji: '🎧', colors: [] },
   // ÓCULOS INTELIGENTE
+  { id: 'oc-w92', cat: 'oculos', brand: 'Óculos', name: 'W92', type: 'sw', cost: 110, emoji: '🕶️', colors: [] }, // NOVO 11/11
   { id: 'oc-w93pro', cat: 'oculos', brand: 'Óculos', name: 'W93 PRO', type: 'sw', cost: 220, emoji: '🕶️', colors: [] },
   { id: 'oc-w94', cat: 'oculos', brand: 'Óculos', name: 'W94', type: 'sw', cost: 59.99, emoji: '🕶️', colors: [] },
   // ACESSÓRIOS (fator fixo 0.75, min R$450)
